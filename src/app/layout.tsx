@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { JobProvider } from '../context/JobContext';
+import { SmoothScrollProvider } from '../components/SmoothScrollProvider';
 import { Navbar } from '../components/Navbar';
 import { ToastContainer } from '../components/Toast';
 import { Footer } from '../components/Footer';
@@ -82,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark">
       <head>
         {/* Preconnect to speed up font and image rendering */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -90,23 +91,25 @@ export default function RootLayout({
       </head>
       <body className="bg-[#090d16] text-slate-100 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white antialiased">
         <JobProvider>
-          {/* Skip link for accessibility / keyboard navigation */}
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-blue-600 focus:text-white focus:top-2 focus:left-2 focus:rounded-lg"
-          >
-            Skip to main content
-          </a>
+          <SmoothScrollProvider>
+            {/* Skip link for accessibility / keyboard navigation */}
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-blue-600 focus:text-white focus:top-2 focus:left-2 focus:rounded-lg"
+            >
+              Skip to main content
+            </a>
 
-          <Navbar />
+            <Navbar />
 
-          <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            {children}
-          </main>
+            <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              {children}
+            </main>
 
-          <Footer />
-          <ToastContainer />
-          <CookieConsent />
+            <Footer />
+            <ToastContainer />
+            <CookieConsent />
+          </SmoothScrollProvider>
         </JobProvider>
       </body>
     </html>
